@@ -1,0 +1,284 @@
+% =============================================================================
+% Lab-on-a-Disc Valve Figures for FYP
+% Based on Ducree 2021, Microsystems & Nanoengineering 7:104
+% DOI: https://doi.org/10.1038/s41378-021-00317-3
+%
+% Author: Sam (DCU Final Year Project)
+% Generated: 2026-02-28
+%
+% USAGE: Copy the tables and figures you need into your LaTeX document.
+% Required packages in your preamble:
+%   \usepackage{pgfplots}
+%   \usepackage{booktabs}
+%   \usepackage{siunitx}
+%   \usepackage{amsmath}
+%   \pgfplotsset{compat=1.18}
+% =============================================================================
+
+% =============================================================================
+% COLOR DEFINITIONS (consistent with Python simulation code)
+% =============================================================================
+\definecolor{liquidblue}{HTML}{3498DB}
+\definecolor{wallgray}{HTML}{2C3E50}
+\definecolor{gasgreen}{HTML}{A8E6CF}
+\definecolor{cfarrow}{HTML}{E74C3C}
+\definecolor{siphonpurple}{HTML}{9B59B6}
+\definecolor{burstred}{HTML}{E74C3C}
+\definecolor{cpdfgreen}{HTML}{27AE60}
+
+% =============================================================================
+% TABLE 1: MONTE CARLO STATISTICS (EXACT VALUES FROM SIMULATION)
+% =============================================================================
+% Data verified against cpdf_monte_carlo_validation.py output
+% n = 10,000 iterations using Latin Hypercube Sampling
+% 90% CI = range from 5th to 95th percentile
+
+\begin{table}[htbp]
+\centering
+\caption{Monte Carlo simulation results for critical frequency distribution ($n=10{,}000$, Latin Hypercube Sampling). All physics equations validated against Ducree 2021.}
+\label{tab:monte_carlo_stats}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Valve Type} & \textbf{Eq.} & \textbf{Behavior} & \textbf{$f_\text{nom}$} & \textbf{$\mu$} & \textbf{$\sigma$} & \textbf{CV} & \textbf{90\% CI} & \textbf{Paper} \\
+ & & & (Hz) & (Hz) & (Hz) & (\%) & (Hz) & (Hz) \\
+\midrule
+Capillary Siphon & 19 & LOW-PASS  & 8.11  & 8.12  & 0.33 & 4.0  & [7.6, 8.7]   & 8.1 \\
+Capillary Burst  & 12 & HIGH-PASS & 12.76 & 12.55 & 2.61 & 20.7 & [7.8, 16.3]  & --- \\
+CP-DF Siphon     & 23 & HIGH-PASS & 22.13 & 22.45 & 2.17 & 9.7  & [19.4, 26.3] & 22 \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+$f_\text{nom}$ = nominal (calculated from default parameters); $\mu$ = Monte Carlo mean; $\sigma$ = standard deviation; CV = coefficient of variation ($\sigma/\mu \times 100$); 90\% CI = 5th--95th percentile range.
+\end{flushleft}
+\end{table}
+
+% =============================================================================
+% TABLE 2: PHYSICS EQUATIONS (EXACTLY AS IN DUCREE 2021)
+% =============================================================================
+% CRITICAL: Note the sign difference between Eq. 12 and Eq. 19!
+% - Eq. 19 (Capillary Siphon): uses +cos(theta) because theta < 90 degrees
+% - Eq. 12 (Capillary Burst): uses -cos(theta) because theta > 90 degrees
+
+\begin{table}[htbp]
+\centering
+\caption{Critical frequency equations for centrifugal microfluidic valves (Ducree 2021). Note the sign difference in the capillary equations based on surface wettability.}
+\label{tab:physics_equations}
+\begin{tabular}{@{}lp{6cm}ll@{}}
+\toprule
+\textbf{Valve} & \textbf{Critical Frequency Equation} & \textbf{Behavior} & \textbf{Surface} \\
+\midrule
+Capillary Siphon (Eq.~19) &
+$\displaystyle \Omega_\text{cps} = \sqrt{\frac{4\sigma\cos\theta}{\rho \bar{r} \Delta r D_h}}$ &
+LOW-PASS &
+Hydrophilic \\[3ex]
+ & \footnotesize Opens when $\omega < \Omega$ (capillary primes siphon) & & $\theta < 90°$ \\[2ex]
+\midrule
+Capillary Burst (Eq.~12) &
+$\displaystyle \Omega_\theta = \sqrt{\frac{-4\sigma\cos\theta}{\rho \bar{r} \Delta r D}}$ &
+HIGH-PASS &
+Hydrophobic \\[3ex]
+ & \footnotesize Opens when $\omega > \Omega$ (centrifugal overcomes barrier) & & $\theta > 90°$ \\[2ex]
+\midrule
+CP-DF Siphon (Eq.~23) &
+$\displaystyle \Omega^2 = \frac{p_0 \cdot A \cdot Z}{\rho \cdot \bar{r} \cdot \Delta r \cdot V_C}$ &
+HIGH-PASS &
+Pneumatic \\[3ex]
+ & \footnotesize Opens when $\omega > \Omega$ (DF dissolves, gas escapes) & & \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+$\sigma$ = surface tension (\SI{0.072}{N/m}); $\theta$ = contact angle; $\rho$ = liquid density (\SI{1000}{kg/m^3}); $\bar{r}$ = mean radial position; $\Delta r$ = radial liquid extent; $D_h$ = hydraulic diameter; $D$ = constriction diameter; $p_0$ = atmospheric pressure; $A$ = siphon cross-section; $Z$ = siphon height; $V_C$ = compression chamber volume.
+\end{flushleft}
+\end{table}
+
+% =============================================================================
+% TABLE 3: VALVE PARAMETERS (FROM DUCREE 2021, TABLE 2)
+% =============================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{Default parameters for Lab-on-a-Disc valve simulations (Ducree 2021, Table 2).}
+\label{tab:valve_parameters}
+\sisetup{per-mode=symbol}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Cap.\ Siphon} & \textbf{Cap.\ Burst} & \textbf{CP-DF} & \textbf{Tol.} \\
+\midrule
+Radial position      & $R$        & \SI{30}{mm}   & \SI{30}{mm}   & \SI{30}{mm} & 2\% \\
+Inlet position       & $R_\text{in}$ & ---        & \SI{25}{mm}   & ---         & 2\% \\
+Siphon height        & $Z$        & \SI{10}{mm}   & ---           & \SI{10}{mm} & 3\% \\
+Channel depth        & $d$        & \SI{500}{\micro m} & \SI{1000}{\micro m} & --- & 5\% \\
+Channel width        & $w$        & \SI{800}{\micro m} & \SI{500}{\micro m}  & --- & 5\% \\
+Hydraulic diameter   & $D_h$      & \SI{615}{\micro m} & ---           & --- & --- \\
+Constriction diameter & $D$       & ---            & \SI{200}{\micro m}  & --- & 8\% \\
+Contact angle        & $\theta$   & \SI{30}{\degree}   & \SI{120}{\degree}   & --- & 5\% \\
+Compression chamber  & $V_C$      & ---            & ---             & \SI{200}{nL} & 8\% \\
+Inlet volume         & $U_0$      & \SI{100}{nL}  & \SI{2}{nL}      & \SI{100}{nL} & 5\% \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+Tol.\ = manufacturing tolerance (1 standard deviation). Hydraulic diameter calculated as $D_h = 2dw/(d+w)$. --- indicates parameter not applicable to that valve type.
+\end{flushleft}
+\end{table}
+
+% =============================================================================
+% TABLE 4: SENSITIVITY ANALYSIS
+% =============================================================================
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity analysis: Pearson correlation coefficients between manufacturing parameters and critical frequency ($n=10{,}000$).}
+\label{tab:sensitivity}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+\textbf{Valve Type} & \textbf{Parameter} & \textbf{$r$} & \textbf{Interpretation} \\
+\midrule
+CP-DF Siphon     & $U_0$ (inlet volume)  & $-0.72$ & More liquid $\rightarrow$ lower $f_\text{crit}$ \\
+                 & $Z$ (siphon height)   & $+0.49$ & Taller siphon $\rightarrow$ higher $f_\text{crit}$ \\
+                 & $V_C$ (chamber vol.)  & $-0.42$ & Larger chamber $\rightarrow$ lower $f_\text{crit}$ \\
+\midrule
+Capillary Siphon & $\theta$ (contact angle) & $-0.57$ & Higher angle $\rightarrow$ lower $f_\text{crit}$ \\
+                 & $R$ (radial position)    & $-0.48$ & Further out $\rightarrow$ lower $f_\text{crit}$ \\
+                 & $d$ (channel depth)      & $-0.40$ & Deeper channel $\rightarrow$ lower $f_\text{crit}$ \\
+\midrule
+Capillary Burst  & $\theta$ (contact angle) & $+0.93$ & Higher angle $\rightarrow$ higher $f_\text{crit}$ \\
+                 & $D$ (constriction dia.)  & $-0.20$ & Larger opening $\rightarrow$ lower $f_\text{crit}$ \\
+                 & $w$ (inlet width)        & $+0.11$ & Wider inlet $\rightarrow$ higher $f_\text{crit}$ \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize
+$r$ = Pearson correlation coefficient. Positive $r$ means increasing the parameter increases $f_\text{crit}$; negative $r$ means increasing the parameter decreases $f_\text{crit}$.
+\end{flushleft}
+\end{table}
+
+% =============================================================================
+% FIGURE: VALVE RESPONSE CHARACTERISTICS (PGFPlots)
+% =============================================================================
+% Uses sigmoid functions to approximate valve response
+% Critical frequencies are EXACT values from Monte Carlo simulation
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,
+    height=7cm,
+    xlabel={Spin Frequency $f$ (Hz)},
+    ylabel={Valve Open Probability},
+    xmin=0, xmax=35,
+    ymin=0, ymax=1.15,
+    legend pos=north west,
+    legend style={font=\small},
+    grid=major,
+    grid style={gray!30},
+    title={Valve Response Characteristics (HIGH-PASS vs LOW-PASS)},
+]
+
+% Capillary Siphon (LOW-PASS) - opens BELOW f_crit = 8.12 Hz
+% Sigmoid: 1/(1 + exp(k*(x - f_crit))) where k > 0 for LOW-PASS
+\addplot[siphonpurple, ultra thick, domain=0:35, samples=100]
+    {1 / (1 + exp(2*(x - 8.12)))};
+\addlegendentry{Capillary Siphon (LOW-PASS, $f_c = 8.1$ Hz)}
+
+% Capillary Burst (HIGH-PASS) - opens ABOVE f_crit = 12.55 Hz
+% Sigmoid: 1/(1 + exp(-k*(x - f_crit))) where k > 0 for HIGH-PASS
+\addplot[burstred, ultra thick, domain=0:35, samples=100]
+    {1 / (1 + exp(-0.5*(x - 12.55)))};
+\addlegendentry{Capillary Burst (HIGH-PASS, $f_c = 12.6$ Hz)}
+
+% CP-DF Siphon (HIGH-PASS) - opens ABOVE f_crit = 22.45 Hz
+\addplot[cpdfgreen, ultra thick, domain=0:35, samples=100]
+    {1 / (1 + exp(-0.6*(x - 22.45)))};
+\addlegendentry{CP-DF Siphon (HIGH-PASS, $f_c = 22.4$ Hz)}
+
+% Critical frequency markers (dashed vertical lines)
+\draw[siphonpurple, dashed, thick] (axis cs:8.12,0) -- (axis cs:8.12,1.05);
+\draw[burstred, dashed, thick] (axis cs:12.55,0) -- (axis cs:12.55,1.05);
+\draw[cpdfgreen, dashed, thick] (axis cs:22.45,0) -- (axis cs:22.45,1.05);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Valve response characteristics. LOW-PASS valves (Capillary Siphon) open below their critical frequency; HIGH-PASS valves (Capillary Burst, CP-DF Siphon) open above their critical frequency. Dashed lines indicate mean critical frequencies from Monte Carlo simulation.}
+\label{fig:valve_response}
+\end{figure}
+
+% =============================================================================
+% FIGURE: TOLERANCE WINDOWS FOR SEQUENCING
+% =============================================================================
+% Shows 90% confidence intervals for reliable valve sequencing
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,
+    height=5cm,
+    xlabel={Spin Frequency (Hz)},
+    ylabel={},
+    xmin=0, xmax=32,
+    ymin=-0.5, ymax=3.5,
+    ytick={0,1,2},
+    yticklabels={Capillary Siphon\\(LOW-PASS), Capillary Burst\\(HIGH-PASS), CP-DF Siphon\\(HIGH-PASS)},
+    grid=major,
+    grid style={gray!30},
+    title={90\% Tolerance Windows for Multi-Valve Sequencing},
+]
+
+% Capillary Siphon: mean=8.12, 90% CI [7.6, 8.7]
+\fill[siphonpurple!40] (axis cs:7.6,-0.25) rectangle (axis cs:8.7,0.25);
+\draw[siphonpurple, ultra thick] (axis cs:7.6,0) -- (axis cs:8.7,0);
+\node[siphonpurple, anchor=west] at (axis cs:9,0) {\small 7.6--8.7 Hz};
+\fill[siphonpurple] (axis cs:8.12,0) circle (3pt);
+
+% Capillary Burst: mean=12.55, 90% CI [7.8, 16.3]
+\fill[burstred!40] (axis cs:7.8,0.75) rectangle (axis cs:16.3,1.25);
+\draw[burstred, ultra thick] (axis cs:7.8,1) -- (axis cs:16.3,1);
+\node[burstred, anchor=west] at (axis cs:16.6,1) {\small 7.8--16.3 Hz};
+\fill[burstred] (axis cs:12.55,1) circle (3pt);
+
+% CP-DF Siphon: mean=22.45, 90% CI [19.4, 26.3]
+\fill[cpdfgreen!40] (axis cs:19.4,1.75) rectangle (axis cs:26.3,2.25);
+\draw[cpdfgreen, ultra thick] (axis cs:19.4,2) -- (axis cs:26.3,2);
+\node[cpdfgreen, anchor=west] at (axis cs:26.6,2) {\small 19.4--26.3 Hz};
+\fill[cpdfgreen] (axis cs:22.45,2) circle (3pt);
+
+% Annotation: gap between Burst and CP-DF
+\draw[<->, thick, gray] (axis cs:16.3,1.5) -- (axis cs:19.4,1.5);
+\node[gray, anchor=south] at (axis cs:17.85,1.5) {\footnotesize 3.1 Hz gap};
+
+\end{axis}
+\end{tikzpicture}
+\caption{90\% tolerance windows (5th--95th percentile) for valve sequencing. For reliable multi-valve actuation in LOD devices, tolerance windows should not overlap. The 3.1~Hz gap between Capillary Burst and CP-DF Siphon provides adequate separation for sequential actuation.}
+\label{fig:tolerance_windows}
+\end{figure}
+
+% =============================================================================
+% NOTES FOR INCLUDING PNG FIGURES
+% =============================================================================
+% If you prefer to use the pre-generated PNG/PDF figures instead of PGFPlots:
+%
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.85\textwidth]{capillary_burst_schematic.png}
+%     \caption{Capillary Burst Valve operation sequence showing RETAIN, THRESHOLD,
+%              and BURST states (Eq.~12, HIGH-PASS behavior).}
+%     \label{fig:capillary_burst_schematic}
+% \end{figure}
+%
+% Available PNG/PDF figures:
+%   - capillary_burst_schematic.png/pdf   (3-panel: RETAIN -> THRESHOLD -> BURST)
+%   - capillary_siphon_schematic.png/pdf  (3-panel: OPEN -> THRESHOLD -> CLOSED)
+%   - cpdf_siphon_schematic.png/pdf       (3-panel: RETAIN -> DF DISSOLVE -> RELEASE)
+%   - valve_comparison.png/pdf            (all valves + frequency response)
+%   - physics_equations_summary.png/pdf   (equations reference)
+%   - monte_carlo_capillary_burst.png/pdf (histogram with statistics)
+%   - monte_carlo_capillary_siphon.png/pdf
+%   - monte_carlo_cpdf_siphon.png/pdf
+%   - lod_valve_monte_carlo_*.png/pdf     (combined analysis figure)
+%
+% Recommended: Use PNG figures at 300 DPI or PDF for vector graphics.
+% =============================================================================

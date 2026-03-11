@@ -1,0 +1,7 @@
+# Multiplexed Bioassay Protocol (3-Step ELISA Sequence)
+# Demonstrates coordination of HIGH-PASS and LOW-PASS valves
+#
+Step,Name,Frequency_Hz,Duration_s,Cap_Siphon_State,Cap_Burst_State,CPDF_State
+1,Sample Loading,3.0,60,OPEN,CLOSED,CLOSED
+2,Reagent A Release,15.0,45,CLOSED,OPEN,CLOSED
+3,Reagent B Release,28.0,45,CLOSED,TRIGGERED,OPEN

@@ -1,0 +1,10 @@
+# Monte Carlo Simulation Results for Lab-on-a-Disc Valves
+# Source: Ducree 2021, Microsystems & Nanoengineering 7:104
+# Method: Latin Hypercube Sampling, n=10000
+# 90% CI means the range from 5th to 95th percentile
+# CV = Coefficient of Variation = (Std Dev / Mean) * 100
+#
+Valve_Type,Equation_Number,Behavior,Surface_Type,Nominal_Hz,Mean_Hz,Std_Dev_Hz,CV_Percent,CI_90_Lower_Hz,CI_90_Upper_Hz,Paper_Target_Hz,Validation_Error_Percent
+Capillary_Siphon,19,LOW_PASS,Hydrophilic,8.11,8.12,0.33,4.0,7.6,8.7,8.1,0.15
+Capillary_Burst,12,HIGH_PASS,Hydrophobic,12.76,12.55,2.61,20.7,7.8,16.3,Not_in_paper,Not_applicable
+CP_DF_Siphon,23,HIGH_PASS,Pneumatic,22.13,22.45,2.17,9.7,19.4,26.3,22.0,0.61

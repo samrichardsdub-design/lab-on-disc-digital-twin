@@ -1,0 +1,16 @@
+# Sensitivity Analysis - Pearson Correlation Coefficients
+# Source: Monte Carlo simulation (n=10000, Latin Hypercube Sampling)
+# Positive correlation: increasing parameter increases critical frequency
+# Negative correlation: increasing parameter decreases critical frequency
+# Ranked by absolute value of correlation (most influential first)
+#
+Valve_Type,Rank,Parameter_Symbol,Parameter_Description,Correlation_Coefficient,Interpretation
+CP_DF_Siphon,1,U0,Inlet liquid volume,-0.716,More liquid = lower f_crit (easier to release)
+CP_DF_Siphon,2,Z,Siphon height,+0.490,Taller siphon = higher f_crit (harder to release)
+CP_DF_Siphon,3,V_C,Compression chamber volume,-0.416,Larger chamber = lower f_crit (less back-pressure)
+Capillary_Siphon,1,theta,Contact angle,-0.568,Higher angle = lower f_crit (less capillary pull)
+Capillary_Siphon,2,R,Radial position,-0.477,Further from center = lower f_crit
+Capillary_Siphon,3,d,Channel depth,-0.402,Deeper channel = lower f_crit
+Capillary_Burst,1,theta,Contact angle,+0.925,Higher angle = higher f_crit (stronger barrier)
+Capillary_Burst,2,D,Constriction diameter,-0.202,Larger opening = lower f_crit (weaker barrier)
+Capillary_Burst,3,w,Inlet channel width,+0.112,Wider inlet = slightly higher f_crit

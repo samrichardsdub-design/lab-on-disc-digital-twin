@@ -1,0 +1,19 @@
+# Valve Parameters for Lab-on-a-Disc Simulations
+# Source: Ducree 2021, Table 2
+# N/A means the parameter is not applicable to that valve type
+# Units are specified in the Unit column
+#
+Parameter_Name,Symbol,Capillary_Siphon_Value,Capillary_Burst_Value,CP_DF_Siphon_Value,Unit,Tolerance_Percent,Notes
+Radial_Position,R,30,30,30,mm,2,Position of valve on disc
+Inlet_Radial_Position,R_inlet,N/A,25,N/A,mm,2,Capillary Burst only - liquid inlet position
+Constriction_Position,R_constriction,N/A,30,N/A,mm,2,Capillary Burst only - where burst occurs
+Siphon_Height,Z,10,N/A,10,mm,3,Height of siphon crest above R
+Channel_Depth,d,500,1000,N/A,um,5,Depth of microfluidic channel
+Channel_Width,w,800,500,N/A,um,5,Width of microfluidic channel
+Hydraulic_Diameter,D_h,615,N/A,N/A,um,N/A,Calculated as 2dw/(d+w) for rectangular channels
+Constriction_Diameter,D,N/A,200,N/A,um,8,Capillary Burst only - narrow opening diameter
+Contact_Angle,theta,30,120,N/A,degrees,5,30=hydrophilic 120=hydrophobic
+Compression_Chamber_Volume,V_C,N/A,N/A,200,nL,8,CP-DF only - gas compression chamber
+Inlet_Liquid_Volume,U0,100,2,100,nL,5,Volume of liquid loaded into inlet
+Surface_Tension,sigma,0.072,0.072,0.072,N/m,2,Water-air interface at 20C
+Liquid_Density,rho,1000,1000,1000,kg/m3,1,Water density

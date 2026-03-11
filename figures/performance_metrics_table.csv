@@ -1,0 +1,8 @@
+# Normalised Performance Metrics for Lab-on-a-Disc Valves
+# Based on Ducree 2021, Monte Carlo n=10000, M=4 (99.99% reliability)
+# Frequency corridor: [5, 55] Hz (50 Hz bandwidth)
+#
+Valve_Type,Equation,Behavior,f_mean_Hz,sigma_Hz,CV_Percent,Normalised_Bandwidth,Band_Occupation_Hz,Max_Valves
+Capillary_Siphon,19,LOW-PASS,8.12,0.33,4.0,0.0066,2.64,18.9
+Capillary_Burst,12,HIGH-PASS,12.55,2.61,20.7,0.0522,20.88,2.4
+CP-DF_Siphon,23,HIGH-PASS,22.45,2.17,9.7,0.0434,17.36,2.9
